@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DUY BARBER STUDIO | Đặt Lịch Hẹn Cắt Tóc & Chăm Sóc Nam Giới</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            charcoal: '#121212',
+            obsidian: '#1A1A1A',
+            slatebarber: '#242424',
+            gold: '#D4A359',
+            goldlight: '#E8C07D',
+            golddark: '#A67B38',
+            cream: '#F5F2EB',
+            muted: '#A3A3A3'
+          },
+          fontFamily: {
+            display: ['Cinzel', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: #121212;
+      color: #F5F2EB;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .gold-gradient {
+      background: linear-gradient(135deg, #D4A359 0%, #F1D399 50%, #B38236 100%);
+    }
+    .gold-text-gradient {
+      background: linear-gradient(135deg, #D4A359 0%, #F5DCA8 50%, #C69343 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .glass-card {
+      background: rgba(26, 26, 26, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(212, 163, 89, 0.18);
+    }
+    .glass-card:hover {
+      border-color: rgba(212, 163, 89, 0.45);
+    }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #121212; }
+    ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #D4A359; }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold selection:text-charcoal">
+
+  <!-- NAVIGATION -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-charcoal/90 backdrop-blur-md border-b border-gold/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <a href="#home" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-full gold-gradient flex items-center justify-center text-charcoal font-display font-extrabold text-xl shadow-lg">
+          D
+        </div>
+        <div>
+          <span class="font-display font-bold text-lg sm:text-xl tracking-wider text-cream group-hover:text-gold transition">DUY BARBER</span>
+          <span class="block text-[10px] tracking-[0.28em] text-gold uppercase">Gentlemen's Studio</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-cream/85">
+        <a href="#services" class="hover:text-gold transition">Dịch Vụ & Combo</a>
+        <a href="#hairstyles" class="hover:text-gold transition">Kiểu Tóc</a>
+        <a href="#colors" class="hover:text-gold transition">Bảng Màu Nhuộm</a>
+        <a href="#products" class="hover:text-gold transition">Sáp & Gôm</a>
+        <a href="#notices" class="hover:text-gold transition">Lưu Ý</a>
+        <a href="#my-bookings" class="hover:text-gold transition flex items-center gap-1.5">
+          Lịch Đã Đặt
+          <span id="navBookingBadge" class="px-2 py-0.5 text-xs rounded-full bg-gold text-charcoal font-bold">0</span>
+        </a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="#booking" class="gold-gradient text-charcoal font-bold text-xs sm:text-sm px-4 sm:px-5 py-2.5 rounded-lg shadow-lg hover:opacity-95 transition">
+          ĐẶT LỊCH NGAY
+        </a>
+        <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-lg border border-gold/30 text-gold" aria-label="Menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-obsidian border-b border-gold/20 px-4 py-4 space-y-3 text-sm">
+      <a href="#services" class="block py-1.5 hover:text-gold">Dịch Vụ & Gói Combo</a>
+      <a href="#hairstyles" class="block py-1.5 hover:text-gold">Bộ Sưu Tập Kiểu Tóc</a>
+      <a href="#colors" class="block py-1.5 hover:text-gold">Bảng Màu Nhuộm</a>
+      <a href="#products" class="block py-1.5 hover:text-gold">Sản Phẩm Sáp & Gôm</a>
+      <a href="#notices" class="block py-1.5 hover:text-gold">Lưu Ý Khách Hàng</a>
+      <a href="#my-bookings" class="block py-1.5 text-gold font-semibold">Danh Sách Lịch Hẹn Của Bạn</a>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section id="home" class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=1800&q=80" alt="Duy Barber Studio Interior" class="w-full h-full object-cover opacity-25">
+      <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/85 to-charcoal/70"></div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-gold/40 bg-obsidian/80 text-gold text-xs font-semibold tracking-wider uppercase">
+          <span>★</span> Chuẩn Phong Cách Quý Ông Hiện Đại
+        </div>
+        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight text-cream">
+          NÂNG TẦM DIỆN MẠO <br/>
+          <span class="gold-text-gradient">CHUẨN BARBER ĐÍCH THỰC</span>
+        </h1>
+        <p class="text-muted text-base sm:text-lg max-w-2xl leading-relaxed">
+          Đặt lịch cắt tóc trực tuyến nhanh chóng chỉ trong 30 giây. Tự do chọn dịch vụ lẻ hoặc gói combo ưu đãi, xem trước kiểu tóc – màu nhuộm thịnh hành, chọn Barber yêu thích và đặt kèm sáp/gôm chính hãng.
+        </p>
+        <div class="flex flex-wrap gap-4 pt-2">
+          <a href="#booking" class="gold-gradient text-charcoal font-bold px-7 py-3.5 rounded-xl shadow-xl hover:scale-[1.02] transition">
+            Đặt Lịch Hẹn Ngay
+          </a>
+          <a href="#services" class="px-7 py-3.5 rounded-xl border border-gold/40 text-cream hover:bg-gold/10 font-semibold transition">
+            Xem Bảng Giá & Combo
+          </a>
+        </div>
+        <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10 max-w-lg">
+          <div>
+            <p class="font-display text-2xl font-bold text-gold">08:30 - 20:30</p>
+            <p class="text-xs text-muted">Mở cửa tất cả các ngày</p>
+          </div>
+          <div>
+            <p class="font-display text-2xl font-bold text-gold">4 Master</p>
+            <p class="text-xs text-muted">Thợ cắt giàu kinh nghiệm</p>
+          </div>
+          <div>
+            <p class="font-display text-2xl font-bold text-gold">0 Phút</p>
+            <p class="text-xs text-muted">Không phải chờ đợi lâu</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Info Card -->
+      <div class="lg:col-span-5">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl space-y-5">
+          <div class="flex items-center justify-between border-b border-white/10 pb-4">
+            <div>
+              <p class="text-xs uppercase tracking-widest text-gold font-semibold">Ưu Đãi Nổi Bật Tuần Này</p>
+              <h2 class="font-display text-xl font-bold text-cream mt-1">COMBO ĐẾ VƯƠNG 7 BƯỚC</h2>
+            </div>
+            <span class="px-3 py-1 rounded-lg bg-gold/20 text-gold font-bold text-sm">-25%</span>
+          </div>
+          <img src="images/combo-de-vuonng.webp" alt="Combo cắt tóc nam" class="w-full h-48 object-cover rounded-xl">
+          <ul class="space-y-2 text-sm text-cream/90">
+            <li class="flex items-center gap-2"><span class="text-gold">✓</span> Tư vấn kiểu tóc theo dáng khuôn mặt</li>
+            <li class="flex items-center gap-2"><span class="text-gold">✓</span> Cắt tạo kiểu + Cạo râu khăn nóng thư giãn</li>
+            <li class="flex items-center gap-2"><span class="text-gold">✓</span> Gội đầu thảo dược + Massage cổ vai gáy + Vuốt sáp</li>
+          </ul>
+          <div class="flex items-center justify-between pt-2">
+            <div>
+              <span class="text-xs line-through text-muted">200.000đ</span>
+              <p class="text-2xl font-bold text-gold">150.000đ</p>
+            </div>
+            <button onclick="quickSelectService('Combo Đế Vương 7 Bước (Cắt + Gội + Cạo râu khăn nóng + Vuốt sáp)')" class="px-5 py-2.5 rounded-xl bg-gold text-charcoal font-bold text-sm hover:bg-goldlight transition">
+              Chọn Combo Này
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES & COMBOS SECTION -->
+  <section id="services" class="py-20 bg-obsidian border-y border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <span class="text-gold text-xs font-bold uppercase tracking-[0.25em]">Bảng Giá Minh Bạch</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-cream mt-2">DỊCH VỤ & GÓI COMBO ƯU ĐÃI</h2>
+        </div>
+        <div class="inline-flex p-1 rounded-xl bg-charcoal border border-gold/25">
+          <button onclick="filterServices('all')" id="tab-all" class="service-tab px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-gold text-charcoal transition">Tất Cả</button>
+          <button onclick="filterServices('combo')" id="tab-combo" class="service-tab px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-cream/80 hover:text-gold transition">Gói Combo Ưu Đãi</button>
+          <button onclick="filterServices('single')" id="tab-single" class="service-tab px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-cream/80 hover:text-gold transition">Dịch Vụ Lẻ</button>
+        </div>
+      </div>
+
+      <div id="servicesGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- HAIRSTYLES GALLERY SECTION -->
+  <section id="hairstyles" class="py-20 bg-charcoal">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-gold text-xs font-bold uppercase tracking-[0.25em]">Xu Hướng Tóc Nam 2026</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-cream mt-2">CHỌN KIỂU TÓC MONG MUỐN</h2>
+        <p class="text-muted text-sm sm:text-base mt-3">Bấm chọn mẫu tóc yêu thích để đính kèm trực tiếp vào phiếu đặt lịch giúp Barber hiểu rõ phong cách bạn mong muốn.</p>
+      </div>
+
+      <div id="hairstylesGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- HAIR COLORS SECTION -->
+  <section id="colors" class="py-20 bg-obsidian border-y border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+        <div>
+          <span class="text-gold text-xs font-bold uppercase tracking-[0.25em]">Thuốc Nhuộm Cao Cấp Nhập Khẩu</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-cream mt-2">BẢNG MÀU NHUỘM THỜI THƯỢNG</h2>
+        </div>
+        <p class="text-muted text-sm max-w-md">Chọn sẵn tông màu nhuộm yêu thích để tiệm chuẩn bị thuốc và tư vấn tình trạng nền tóc trước khi bạn đến.</p>
+      </div>
+
+      <div id="colorsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS SECTION (WAX, SPRAY, CARE) -->
+  <section id="products" class="py-20 bg-charcoal">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+        <div>
+          <span class="text-gold text-xs font-bold uppercase tracking-[0.25em]">Barber Store Chính Hãng</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-cream mt-2">SÁP VUỐT TÓC, GÔM XỊT & DƯỠNG TÓC</h2>
+        </div>
+        <p class="text-muted text-sm max-w-md">Đặt kèm sản phẩm tạo kiểu để nhận ngay tại tiệm khi đến cắt tóc và được Barber hướng dẫn cách vuốt chuẩn form.</p>
+      </div>
+
+      <div id="productsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- CUSTOMER NOTICES SECTION -->
+  <section id="notices" class="py-16 bg-obsidian border-y border-gold/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="glass-card rounded-2xl p-6 sm:p-10">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-10 h-10 rounded-xl bg-gold/20 text-gold flex items-center justify-center font-bold text-xl">!</div>
+          <div>
+            <h2 class="font-display text-2xl font-bold text-cream">MỘT VÀI LƯU Ý DÀNH CHO QUÝ KHÁCH</h2>
+            <p class="text-xs text-muted">Vui lòng đọc kỹ để trải nghiệm dịch vụ tại Duy Barber Studio được trọn vẹn nhất</p>
+          </div>
+        </div>
+        <div class="grid md:grid-cols-2 gap-5 text-sm text-cream/90">
+          <div class="p-4 rounded-xl bg-charcoal/80 border border-white/5 flex gap-3">
+            <span class="text-gold font-bold">01.</span>
+            <p><strong class="text-goldlight">Thời gian giữ lịch:</strong> Quý khách vui lòng đến đúng giờ hẹn (hoặc sớm hơn 5–10 phút). Tiệm xin phép giữ lịch tối đa <strong>15 phút</strong> sau giờ đặt để đảm bảo quyền lợi cho khách hàng kế tiếp.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-charcoal/80 border border-white/5 flex gap-3">
+            <span class="text-gold font-bold">02.</span>
+            <p><strong class="text-goldlight">Đặt lịch theo thợ & giờ trống:</strong> Nếu chọn <em>"Bất kỳ thợ nào trống"</em>, hệ thống sẽ ưu tiên sắp xếp Master Barber đang sẵn sàng vào khung giờ bạn chọn.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-charcoal/80 border border-white/5 flex gap-3">
+            <span class="text-gold font-bold">03.</span>
+            <p><strong class="text-goldlight">Dịch vụ Uốn & Nhuộm tẩy:</strong> Các dịch vụ hóa chất mất từ 90–150 phút. Quý khách nên đặt trước khung giờ <strong>18:30</strong> để thợ chăm chút kỹ lưỡng nhất.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-charcoal/80 border border-white/5 flex gap-3">
+            <span class="text-gold font-bold">04.</span>
+            <p><strong class="text-goldlight">Thay đổi hoặc Hủy lịch:</strong> Nếu bận việc đột xuất, quý khách có thể bấm <strong>Hủy lịch</strong> ngay bên dưới để hệ thống tự động mở lại khung giờ trống cho người khác.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING FORM SECTION -->
+  <section id="booking" class="py-20 bg-charcoal">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-gold text-xs font-bold uppercase tracking-[0.25em]">Hệ Thống Đặt Lịch Thông Minh</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-cream mt-2">ĐẶT LỊCH HẸN CẮT TÓC</h2>
+        <p class="text-muted text-sm mt-2">Tự động khóa khung giờ đã có người đặt • Lưu trữ lịch hẹn an toàn trên trình duyệt</p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+        <!-- Booking Form -->
+        <form id="bookingForm" class="lg:col-span-8 glass-card rounded-2xl p-6 sm:p-8 space-y-6" novalidate>
+          <!-- Step 1: Service -->
+          <div>
+            <label class="block text-sm font-bold text-gold uppercase tracking-wider mb-2">1. Chọn Dịch Vụ hoặc Gói Combo *</label>
+            <select id="serviceSelect" class="w-full bg-charcoal border border-gold/30 rounded-xl px-4 py-3 text-cream focus:outline-none focus:border-gold">
+              <!-- Populated by JS -->
+            </select>
+          </div>
+
+          <!-- Step 2: Hairstyle & Color -->
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label class="block text-sm font-bold text-gold uppercase tracking-wider mb-2">2. Kiểu Tóc Mong Muốn</label>
+              <select id="hairstyleSelect" class="w-full bg-charcoal border border-white/15 rounded-xl px-4 py-3 text-cream focus:outline-none focus:border-gold">
+                <option value="Tư vấn trực tiếp tại tiệm">Tư vấn trực tiếp tại tiệm</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-bold text-gold uppercase tracking-wider mb-2">3. Màu Nhuộm (Nếu có)</label>
+              <select id="colorSelect" class="w-full bg-charcoal border border-white/15 rounded-xl px-4 py-3 text-cream focus:outline-none focus:border-gold">
+                <option value="Không nhuộm (Giữ màu tự nhiên)">Không nhuộm (Giữ màu tự nhiên)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Step 3: Products -->
+          <div>
+            <label class="block text-sm font-bold text-gold uppercase tracking-wider mb-2">4. Sản Phẩm Sáp / Gôm / Tinh Dầu Mua Kèm (Tùy chọn)</label>
+            <div id="productCheckboxes" class="grid sm:grid-cols-2 gap-3">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Step 4: Barber & Date -->
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label class="block text-sm font-bold text-gold uppercase tracking-wider mb-2">5. Đặt Lịch Theo Thợ Cắt Tóc</label>
+              <select id="barberSelect" class="w-full bg-charcoal border border-white/15 rounded-xl px-4 py-3 text-cream focus:outline-none focus:border-gold">
+                <option value="Bất kỳ thợ nào trống">Bất kỳ thợ nào trống (Nhanh nhất)</option>
+                <option value="Master Duy (Trưởng tiệm - 7 năm KN)">Master Duy (Trưởng tiệm - 7 năm KN)</option>
+                <option value="Barber Hoàng Minh (Chuyên Fade & Tattoo Hair)">Barber Hoàng Minh (Chuyên Fade & Tattoo)</option>
+                <option value="Barber Quốc Bảo (Chuyên Uốn & Nhuộm thời trang)">Barber Quốc Bảo (Chuyên Uốn & Nhuộm)</option>
+                <option value="Barber Tuấn Kiệt (Chuyên Side Part & Mullet)">Barber Tuấn Kiệt (Chuyên Side Part & Mullet)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-bold text-gold uppercase tracking-wider mb-2">6. Chọn Ngày Hẹn *</label>
+              <input type="date" id="bookingDate" class="w-full bg-charcoal border border-gold/30 rounded-xl px-4 py-3 text-cream focus:outline-none focus:border-gold">
+            </div>
+          </div>
+
+          <!-- Step 5: Time Slots -->
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <label class="block text-sm font-bold text-gold uppercase tracking-wider">7. Chọn Khung Giờ Còn Trống *</label>
+              <div class="flex items-center gap-4 text-xs text-muted">
+                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-charcoal border border-gold/40 inline-block"></span> Còn trống</span>
+                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-gold inline-block"></span> Đang chọn</span>
+                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-red-950/80 border border-red-500/40 inline-block"></span> Đã có người đặt</span>
+              </div>
+            </div>
+            <div id="timeSlotsGrid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2.5">
+              <!-- Populated by JS -->
+            </div>
+            <input type="hidden" id="selectedTimeSlot" value="">
+          </div>
+
+          <!-- Step 6: Customer Info -->
+          <div class="grid sm:grid-cols-2 gap-5 pt-2 border-t border-white/10">
+            <div>
+              <label class="block text-sm font-bold text-cream mb-2">Họ và Tên Khách Hàng *</label>
+              <input type="text" id="customerName" placeholder="Ví dụ: Nguyễn Văn An" class="w-full bg-charcoal border border-white/15 rounded-xl px-4 py-3 text-cream placeholder:text-muted/50 focus:outline-none focus:border-gold">
+            </div>
+            <div>
+              <label class="block text-sm font-bold text-cream mb-2">Số Điện Thoại Liên Hệ *</label>
+              <input type="tel" id="customerPhone" placeholder="Ví dụ: 0901234567" class="w-full bg-charcoal border border-white/15 rounded-xl px-4 py-3 text-cream placeholder:text-muted/50 focus:outline-none focus:border-gold">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-bold text-cream mb-2">Ghi Chú Thêm Cho Barber (Tùy chọn)</label>
+            <textarea id="customerNote" rows="2" placeholder="Ví dụ: Cắt ngắn hai bên vừa phải, không cạo trắng sát chân, tóc hơi cứng..." class="w-full bg-charcoal border border-white/15 rounded-xl px-4 py-3 text-cream placeholder:text-muted/50 focus:outline-none focus:border-gold"></textarea>
+          </div>
+
+          <!-- Error / Success Alert -->
+          <div id="formAlert" class="hidden rounded-xl p-4 text-sm font-medium"></div>
+
+          <button type="submit" class="w-full gold-gradient text-charcoal font-extrabold text-base py-4 rounded-xl shadow-xl hover:opacity-95 transition uppercase tracking-wider">
+            Xác Nhận Đặt Lịch Hẹn
+          </button>
+        </form>
+
+        <!-- Live Summary Sidebar -->
+        <div class="lg:col-span-4 glass-card rounded-2xl p-6 space-y-5 lg:sticky lg:top-24">
+          <h3 class="font-display text-xl font-bold text-gold border-b border-white/10 pb-3">TÓM TẮT PHIẾU ĐẶT LỊCH</h3>
+          <div class="space-y-3 text-sm">
+            <div class="flex justify-between gap-2">
+              <span class="text-muted">Dịch vụ / Combo:</span>
+              <span id="sumService" class="font-semibold text-cream text-right">--</span>
+            </div>
+            <div class="flex justify-between gap-2">
+              <span class="text-muted">Kiểu tóc:</span>
+              <span id="sumHairstyle" class="font-medium text-cream text-right">Tư vấn trực tiếp</span>
+            </div>
+            <div class="flex justify-between gap-2">
+              <span class="text-muted">Màu nhuộm:</span>
+              <span id="sumColor" class="font-medium text-cream text-right">Không nhuộm</span>
+            </div>
+            <div class="flex justify-between gap-2">
+              <span class="text-muted">Barber phụ trách:</span>
+              <span id="sumBarber" class="font-medium text-goldlight text-right">Bất kỳ thợ nào trống</span>
+            </div>
+            <div class="flex justify-between gap-2">
+              <span class="text-muted">Ngày & Giờ hẹn:</span>
+              <span id="sumDateTime" class="font-bold text-gold text-right">Chưa chọn giờ</span>
+            </div>
+            <div class="pt-2 border-t border-white/10">
+              <span class="text-muted block mb-1">Sản phẩm mua kèm:</span>
+              <div id="sumProducts" class="text-xs text-cream/85 space-y-1">Không có sản phẩm kèm theo</div>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-charcoal border border-gold/30 flex items-center justify-between">
+            <span class="text-sm font-semibold text-cream">Tổng Tạm Tính:</span>
+            <span id="sumTotal" class="font-display text-2xl font-extrabold text-gold">0đ</span>
+          </div>
+          <p class="text-[11px] text-muted leading-relaxed">
+            * Thanh toán trực tiếp tại quầy sau khi hoàn tất dịch vụ. Cam kết không phát sinh chi phí ngoài báo giá.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MY BOOKINGS SECTION (LOCALSTORAGE) -->
+  <section id="my-bookings" class="py-20 bg-obsidian border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10">
+        <div>
+          <span class="text-gold text-xs font-bold uppercase tracking-[0.25em]">Quản Lý Lịch Hẹn Trực Tuyến</span>
+          <h2 class="font-display text-3xl font-bold text-cream mt-1">DANH SÁCH LỊCH HẸN ĐÃ ĐẶT</h2>
+        </div>
+        <div class="text-xs text-muted bg-charcoal px-4 py-2.5 rounded-xl border border-white/10">
+          Dữ liệu lưu tự động qua <code class="text-gold">localStorage</code> • Hủy lịch sẽ mở lại khung giờ ngay lập tức
+        </div>
+      </div>
+
+      <div id="bookingsList" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-charcoal border-t border-gold/20 py-12 text-sm text-muted">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-8">
+      <div>
+        <span class="font-display font-bold text-xl text-cream">DUY BARBER STUDIO</span>
+        <p class="mt-3 leading-relaxed max-w-md">Không gian cắt tóc & chăm sóc diện mạo nam giới chuyên nghiệp. Đặt lịch trực tuyến tiện lợi, đúng giờ, tận tâm.</p>
+      </div>
+      <div>
+        <h4 class="font-bold text-cream uppercase tracking-wider mb-3">Thông Tin Liên Hệ</h4>
+        <ul class="space-y-2">
+          <li>Địa chỉ: 48/15 Lê Ngã, Tân Phú, TP.Hồ Chí Minh</li>
+          <li>Hotline đặt lịch: <strong class="text-gold">0389 229 275</strong></li>
+          <li>Giờ hoạt động: 08:30 – 20:30 (Thứ 2 – Chủ Nhật)</li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    // ===================== 1. DATA CATALOGS (LOCAL IMAGES) =====================
+    const SERVICES = [
+      {
+        id: 'combo-1',
+        type: 'combo',
+        badge: 'BEST SELLER',
+        name: 'Combo Đế Vương 7 Bước (Cắt + Gội + Cạo râu khăn nóng + Vuốt sáp)',
+        price: 150000,
+        oldPrice: 200000,
+        duration: '45 phút',
+        img: 'images/combo-de-vuonng.webp',
+        desc: 'Trọn gói cắt thiết kế, cạo mặt khăn nóng, gội thảo dược, massage cổ vai gáy và tạo kiểu sáp cao cấp.'
+      },
+      {
+        id: 'combo-2',
+        type: 'combo',
+        badge: 'TIẾT KIỆM 80K',
+        name: 'Combo Thay Đổi Diện Mạo (Cắt + Uốn Phồng / Nhuộm Màu Thời Trang)',
+        price: 380000,
+        oldPrice: 460000,
+        duration: '110 phút',
+        img: 'images/thay-doi-dien-mao.jpg',
+        desc: 'Lột xác phong cách toàn diện với cắt tạo form chuẩn và uốn phồng chân tóc hoặc nhuộm màu phủ bóng.'
+      },
+      {
+        id: 'combo-3',
+        type: 'combo',
+        badge: 'ƯU ĐÃI CUỐI TUẦN',
+        name: 'Combo Thư Giãn Quý Ông (Cắt + Gội Dưỡng Sinh + Đắp Mặt Nạ)',
+        price: 190000,
+        oldPrice: 240000,
+        duration: '60 phút',
+        img: 'images/thu-gian.jpg',
+        desc: 'Xả stress sau tuần làm việc với liệu trình gội bấm huyệt, tẩy tế bào chết và đắp mặt nạ cấp ẩm.'
+      },
+      {
+        id: 'single-1',
+        type: 'single',
+        badge: 'DỊCH VỤ LẺ',
+        name: 'Cắt Tóc Tạo Kiểu Thiết Kế & Xả Sạch',
+        price: 80000,
+        duration: '30 phút',
+        img: 'images/cat-toc-tao-kieu.webp',
+        desc: 'Tư vấn kiểu tóc phù hợp chất tóc, cắt tỉa chi tiết, xả sạch tóc con và sấy tạo kiểu cơ bản.'
+      },
+      {
+        id: 'single-3',
+        type: 'single',
+        badge: 'DỊCH VỤ LẺ',
+        name: 'Gội Đầu Thảo Dược & Massage Thư Giãn',
+        price: 60000,
+        duration: '25 phút',
+        img: 'images/goi-dau.jpg',
+        desc: 'Làm sạch sâu da đầu bằng tinh chất bồ kết – bạc hà kết hợp massage ấn huyệt thư giãn.'
+      },
+      {
+        id: 'single-4',
+        type: 'single',
+        badge: 'DỊCH VỤ LẺ',
+        name: 'Cạo Râu Khăn Nóng & Tỉa Chân Mày',
+        price: 50000,
+        duration: '20 phút',
+        img: 'images/cao-rau.jpg',
+        desc: 'Ủ khăn nóng làm mềm nang lông, cạo râu êm ái chuẩn kỹ thuật Barber cổ điển và dưỡng sau cạo.'
+      }
+    ];
+
+    const HAIRSTYLES = [
+      {
+        name: 'Undercut Vuốt Ngược Cổ Điển',
+        faceShape: 'Mặt trái xoan, mặt vuông, trán cân đối',
+        img: 'images/toc-undercut.jpg',
+        desc: 'Phong thái lịch lãm, mạnh mẽ với hai bên cắt sát gọn gàng và phần mái vuốt ngược đầy nam tính.'
+      },
+      {
+        name: 'Layer Nam Hàn Quốc',
+        faceShape: 'Mặt tròn, mặt dài, mặt trái xoan',
+        img: 'images/toc-layer-han-quoc.webp',
+        desc: 'Tỉa tầng tự nhiên tạo độ bồng bềnh mềm mại, che khuyết điểm trán cao và rất dễ chăm sóc.'
+      },
+      {
+        name: 'Side Part',
+        faceShape: 'Mọi dáng khuôn mặt, dân công sở',
+        img: 'images/toc-side-part.jpg',
+        desc: 'Chia ngôi 7/3 hoặc 6/4 chuẩn mực quý ông hiện đại, vừa trẻ trung vừa sang trọng.'
+      },
+      {
+        name: 'Mohican Hiện Đại (Textured Crop)',
+        faceShape: 'Mặt vuông, mặt góc cạnh, trán vừa',
+        img: 'images/toc-mohican.jpg',
+        desc: 'Gọn gàng, năng động với phần gáy fade sắc nét và đỉnh tóc tỉa texture tạo độ phồng tự nhiên.'
+      },
+      {
+        name: 'Short Mullet Cá Tính',
+        faceShape: 'Mặt trái xoan, mặt V-line',
+        img: 'images/toc-short-mullet.jpg',
+        desc: 'Phá cách, lãng tử với phần đuôi gáy nuôi nhẹ ôm sát cổ đầy cuốn hút.'
+      },
+      {
+        name: 'Crew Cut Buzz Cut Nam Tính',
+        faceShape: 'Mặt góc cạnh, cằm rõ nét',
+        img: 'images/toc-crew-cut.jpg',
+        desc: 'Tối giản, mát mẻ và cực kỳ nam tính, không tốn thời gian tạo kiểu mỗi sáng.'
+      }
+    ];
+
+    const HAIR_COLORS = [
+      {
+        name: 'Nâu Tây Ánh Lạnh',
+        hex: '#6B5B4E',
+        bleach: 'Không cần tẩy tóc',
+        priceNote: '+220.000đ (nếu chọn dịch vụ lẻ)',
+        img: 'images/mau-nau-tay-anh-lanh.jpg',
+        desc: 'Tông nâu pha ánh khói lạnh thời thượng, tôn da sáng và cực kỳ cuốn hút dưới ánh nắng.'
+      },
+      {
+        name: 'Xám Khói Bạc Thời Thượng',
+        hex: '#8C9298',
+        bleach: 'Cần tẩy tóc 1–2 lần',
+        priceNote: '+350.000đ (bao gồm tẩy dưỡng)',
+        img: 'images/mau-xam-khoi-bac.jpg',
+        desc: 'Màu nhuộm nổi bật bậc nhất dành cho phong cách cá tính, hiện đại và đậm chất Streetwear.'
+      },
+      {
+        name: 'Nâu Hạt Dẻ Ấm Áp',
+        hex: '#5A3825',
+        bleach: 'Không cần tẩy tóc',
+        priceNote: '+200.000đ (nếu chọn dịch vụ lẻ)',
+        img: 'images/mau-nau-hat-de.jpg',
+        desc: 'An toàn, lịch sự, phù hợp môi trường học đường và công sở, giữ màu bền đẹp lâu phai.'
+      },
+      {
+        name: 'Nhuộm Màu Thời Trang Cao Cấp (Tùy Chọn Bảng Màu)',
+        hex: '#A67B38',
+        bleach: 'Tư vấn theo nền tóc',
+        priceNote: '+250.000đ (thuốc nhuộm nhập khẩu)',
+        img: 'images/nhuom-mau-cao-cap.jpg',
+        desc: 'Lên màu chuẩn xác, bóng mượt và bền màu vượt trội với bảng màu thời trang đa dạng tại tiệm.'
+      },
+      {
+        name: 'Màu Bạc Bạch Kim Thời Thượng',
+        hex: '#D8DCE0',
+        bleach: 'Cần tẩy tóc 2 lần',
+        priceNote: '+380.000đ (bao gồm tẩy dưỡng)',
+        img: 'images/mau-bac.jpg',
+        desc: 'Sắc bạc ánh kim nổi bật đầy cuốn hút, giúp diện mạo bứt phá và cực kỳ tôn phong cách hiện đại.'
+      },
+      {
+        name: 'Đen Khói Trầm Lịch Lãm',
+        hex: '#2F343A',
+        bleach: 'Không cần tẩy tóc',
+        priceNote: '+230.000đ (nếu chọn dịch vụ lẻ)',
+        img: 'images/toc-mau-den-khoi.jpg',
+        desc: 'Nền đen tự nhiên pha ánh khói mờ tinh tế, lịch sự trong nhà nhưng bắt sáng cực đẹp ngoài trời.'
+      }
+    ];
+
+    const PRODUCTS = [
+      {
+        id: 'prod-1',
+        category: 'Sáp Vuốt Tóc',
+        name: 'Sáp vuốt tóc Apestomen Volcanic Clay',
+        price: 320000,
+        hold: 'Giữ nếp 9.5/10 • Độ bóng mờ',
+        img: 'images/sap-volcanic-clay.jpg',
+        desc: 'Chuyên trị tóc dày cứng khó vào nếp, hút dầu tốt và dễ dàng gội rửa sau khi dùng.'
+      },
+      {
+        id: 'prod-2',
+        category: 'Sáp Vuốt Tóc',
+        name: 'Sáp vuốt tóc Kevin Murphy Rough Rider',
+        price: 650000,
+        hold: 'Giữ nếp 9/10 • Dưỡng tóc tự nhiên',
+        img: 'images/sap-kevin-murphy.webp',
+        desc: 'Chất sáp đất sét cao cấp chứa chiết xuất đậu nành và tre giúp giữ form chắc khỏe suốt ngày dài.'
+      },
+      {
+        id: 'prod-3',
+        category: 'Gôm Xịt Tóc',
+        name: 'Gôm xịt tạo kiểu tóc Gatsby Hair Spray',
+        price: 135000,
+        hold: 'Giữ nếp linh hoạt • Không bết trắng',
+        img: 'images/gom-xit-gatsby.webp',
+        desc: 'Khóa form tóc nhanh chóng, khô thoáng tức thì và bảo vệ kiểu tóc trước gió bụi.'
+      },
+      {
+        id: 'prod-4',
+        category: 'Gôm Xịt Bóng Tóc',
+        name: 'Gôm xịt bóng tóc OSIS+ Sparkler 300ml',
+        price: 290000,
+        hold: 'Tạo độ bóng tự nhiên • Chống xù rối',
+        img: 'images/gom-xit-osis.png',
+        desc: 'Mang lại độ bóng khỏe sang trọng cho các kiểu tóc Undercut, Side Part mà không gây nặng tóc.'
+      },
+      {
+        id: 'prod-5',
+        category: 'Tinh Dầu Dưỡng Tóc',
+        name: 'Tinh Dầu Dưỡng Tóc Olaplex No.7 Bonding Oil',
+        price: 680000,
+        hold: 'Phục hồi liên kết tóc • Chống nhiệt 230°C',
+        img: 'images/tinh-dau-olaplex.webp',
+        desc: 'Tinh dầu siêu nhẹ giúp phục hồi tóc uốn/nhuộm hư tổn, tăng độ mềm mượt và bóng khỏe.'
+      }
+    ];
+
+    const TIME_SLOTS = [
+      '08:30', '09:30', '10:30', '11:30',
+      '13:30', '14:30', '15:30', '16:30',
+      '17:30', '18:30', '19:30', '20:00'
+    ];
+
+    const STORAGE_KEY = 'duy_barber_bookings_v1';
+
+    // ===================== 2. HELPERS =====================
+    const formatVND = (num) => num.toLocaleString('vi-VN') + 'đ';
+
+    function getTodayISO() {
+      const now = new Date();
+      const offset = now.getTimezoneOffset();
+      const local = new Date(now.getTime() - offset * 60 * 1000);
+      return local.toISOString().split('T')[0];
+    }
+
+    function getBookings() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      const sample = [
+        {
+          id: 'BK-' + Date.now().toString().slice(-5),
+          serviceName: 'Combo Đế Vương 7 Bước (Cắt + Gội + Cạo râu khăn nóng + Vuốt sáp)',
+          servicePrice: 150000,
+          hairstyle: 'Side Part',
+          color: 'Không nhuộm (Giữ màu tự nhiên)',
+          products: [],
+          barber: 'Master Duy (Trưởng tiệm - 7 năm KN)',
+          date: getTodayISO(),
+          time: '10:30',
+          customerName: 'Trần Minh Quân (Lịch mẫu)',
+          customerPhone: '0909123456',
+          note: 'Cắt gọn gàng chuẩn bị phỏng vấn',
+          totalPrice: 150000,
+          createdAt: new Date().toLocaleString('vi-VN')
+        }
+      ];
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(sample));
+      return sample;
+    }
+
+    function saveBookings(list) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      updateBadge();
+    }
+
+    function updateBadge() {
+      const count = getBookings().length;
+      document.getElementById('navBookingBadge').textContent = count;
+    }
+
+    // ===================== 3. RENDER SECTIONS =====================
+    function renderServices(filter = 'all') {
+      const grid = document.getElementById('servicesGrid');
+      const filtered = filter === 'all' ? SERVICES : SERVICES.filter(s => s.type === filter);
+
+      document.querySelectorAll('.service-tab').forEach(btn => {
+        btn.classList.remove('bg-gold', 'text-charcoal', 'font-bold');
+        btn.classList.add('text-cream/80', 'font-semibold');
+      });
+      const activeBtn = document.getElementById('tab-' + filter);
+      if (activeBtn) {
+        activeBtn.classList.add('bg-gold', 'text-charcoal', 'font-bold');
+        activeBtn.classList.remove('text-cream/80');
+      }
+
+      grid.innerHTML = filtered.map(item => `
+        <div class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between transition duration-300 hover:-translate-y-1">
+          <div>
+            <div class="relative h-48 overflow-hidden bg-charcoal">
+              <img src="${item.img}" alt="${item.name}" class="w-full h-full object-cover transition duration-500 hover:scale-105">
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-[11px] font-bold tracking-wider ${item.type === 'combo' ? 'bg-gold text-charcoal' : 'bg-charcoal/90 text-gold border border-gold/40'}">
+                ${item.badge}
+              </span>
+              <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-charcoal/85 text-xs text-cream">
+                ⏱ ${item.duration}
+              </span>
+            </div>
+            <div class="p-6">
+              <h3 class="font-bold text-lg text-cream leading-snug">${item.name}</h3>
+              <p class="text-muted text-sm mt-2 leading-relaxed">${item.desc}</p>
+            </div>
+          </div>
+          <div class="px-6 pb-6 pt-3 border-t border-white/10 flex items-center justify-between">
+            <div>
+              ${item.oldPrice ? `<span class="text-xs line-through text-muted block">${formatVND(item.oldPrice)}</span>` : ''}
+              <span class="text-xl font-extrabold text-gold">${formatVND(item.price)}</span>
+            </div>
+            <button onclick="quickSelectService('${item.name.replace(/'/g, "'")}')"
+              class="px-4 py-2 rounded-xl border border-gold text-gold hover:bg-gold hover:text-charcoal font-bold text-xs sm:text-sm transition">
+              Chọn Đặt Lịch
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterServices(type) {
+      renderServices(type);
+    }
+
+    function renderHairstyles() {
+      const grid = document.getElementById('hairstylesGrid');
+      grid.innerHTML = HAIRSTYLES.map(h => `
+        <div class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group">
+          <div>
+            <div class="h-64 overflow-hidden relative bg-charcoal">
+              <img src="${h.img}" alt="${h.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+              <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-transparent to-transparent"></div>
+              <span class="absolute bottom-3 left-3 right-3 text-xs text-goldlight font-medium bg-charcoal/85 backdrop-blur px-2.5 py-1 rounded-lg">
+                Hợp: ${h.faceShape}
+              </span>
+            </div>
+            <div class="p-5">
+              <h3 class="font-bold text-base text-cream">${h.name}</h3>
+              <p class="text-xs text-muted mt-1.5 leading-relaxed">${h.desc}</p>
+            </div>
+          </div>
+          <div class="px-5 pb-5">
+            <button onclick="quickSelectHairstyle('${h.name.replace(/'/g, "'")}')"
+              class="w-full py-2.5 rounded-xl bg-white/5 hover:bg-gold hover:text-charcoal text-cream text-xs font-bold border border-white/10 hover:border-gold transition">
+              + Chọn Kiểu Tóc Này
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderColors() {
+      const grid = document.getElementById('colorsGrid');
+      grid.innerHTML = HAIR_COLORS.map(c => `
+        <div class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group">
+          <div>
+            <div class="h-56 overflow-hidden relative bg-charcoal">
+              <img src="${c.img}" alt="${c.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+              <div class="absolute inset-0 bg-gradient-to-t from-charcoal/90 via-transparent to-transparent"></div>
+              <span class="absolute top-3 left-3 text-[11px] px-2.5 py-1 rounded-full bg-charcoal/85 text-goldlight border border-gold/30 font-semibold">
+                ${c.bleach}
+              </span>
+              <div class="absolute bottom-3 left-3 flex items-center gap-2 bg-charcoal/85 px-2.5 py-1 rounded-lg">
+                <span class="w-4 h-4 rounded-full border border-white/40 inline-block" style="background-color: ${c.hex};"></span>
+                <span class="text-[11px] text-cream font-medium">Tông màu mẫu</span>
+              </div>
+            </div>
+            <div class="p-5">
+              <h3 class="font-bold text-base text-cream">${c.name}</h3>
+              <p class="text-xs text-muted mt-1.5 leading-relaxed">${c.desc}</p>
+            </div>
+          </div>
+          <div class="px-5 pb-5 pt-3 border-t border-white/10 flex items-center justify-between">
+            <span class="text-xs text-gold font-medium">${c.priceNote}</span>
+            <button onclick="quickSelectColor('${c.name.replace(/'/g, "'")}')"
+              class="px-3.5 py-1.5 rounded-lg bg-gold/15 hover:bg-gold text-gold hover:text-charcoal text-xs font-bold transition">
+              Chọn Màu Này
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('productsGrid');
+      grid.innerHTML = PRODUCTS.map(p => `
+        <div class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group">
+          <div>
+            <div class="h-52 overflow-hidden relative bg-white/5">
+              <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-charcoal/90 text-gold text-[11px] font-bold border border-gold/25">
+                ${p.category}
+              </span>
+            </div>
+            <div class="p-5">
+              <p class="text-[11px] text-goldlight font-semibold">${p.hold}</p>
+              <h3 class="font-bold text-base text-cream mt-1">${p.name}</h3>
+              <p class="text-xs text-muted mt-1.5 leading-relaxed">${p.desc}</p>
+            </div>
+          </div>
+          <div class="px-5 pb-5 pt-3 border-t border-white/10 flex items-center justify-between">
+            <span class="text-lg font-extrabold text-gold">${formatVND(p.price)}</span>
+            <button onclick="toggleProductFromCard('${p.id}')"
+              class="px-3.5 py-2 rounded-xl bg-gold text-charcoal font-bold text-xs hover:bg-goldlight transition">
+              + Thêm Vào Lịch
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ===================== 4. BOOKING FORM INITIALIZATION =====================
+    function populateFormSelects() {
+      const serviceSelect = document.getElementById('serviceSelect');
+      serviceSelect.innerHTML = SERVICES.map(s =>
+        `<option value="${s.name}" data-price="${s.price}">${s.name} — ${formatVND(s.price)}</option>`
+      ).join('');
+
+      const hairstyleSelect = document.getElementById('hairstyleSelect');
+      HAIRSTYLES.forEach(h => {
+        const opt = document.createElement('option');
+        opt.value = h.name;
+        opt.textContent = h.name;
+        hairstyleSelect.appendChild(opt);
+      });
+
+      const colorSelect = document.getElementById('colorSelect');
+      HAIR_COLORS.forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c.name;
+        opt.textContent = `${c.name} (${c.bleach})`;
+        colorSelect.appendChild(opt);
+      });
+
+      const prodContainer = document.getElementById('productCheckboxes');
+      prodContainer.innerHTML = PRODUCTS.map(p => `
+        <label class="flex items-center justify-between gap-2 p-3 rounded-xl bg-charcoal border border-white/10 hover:border-gold/40 cursor-pointer transition">
+          <div class="flex items-center gap-2.5">
+            <input type="checkbox" value="${p.id}" data-name="${p.name}" data-price="${p.price}"
+              class="product-checkbox w-4 h-4 accent-[#D4A359] rounded">
+            <span class="text-xs sm:text-sm text-cream font-medium">${p.name}</span>
+          </div>
+          <span class="text-xs font-bold text-gold shrink-0">${formatVND(p.price)}</span>
+        </label>
+      `).join('');
+
+      const dateInput = document.getElementById('bookingDate');
+      const today = getTodayISO();
+      dateInput.min = today;
+      dateInput.value = today;
+    }
+
+    function renderTimeSlots() {
+      const grid = document.getElementById('timeSlotsGrid');
+      const selectedDate = document.getElementById('bookingDate').value;
+      const selectedBarber = document.getElementById('barberSelect').value;
+      const currentSelectedSlot = document.getElementById('selectedTimeSlot').value;
+      const bookings = getBookings();
+
+      const lockedTimes = bookings
+        .filter(b => b.date === selectedDate && (
+          selectedBarber === 'Bất kỳ thợ nào trống' ||
+          b.barber === selectedBarber ||
+          b.barber === 'Bất kỳ thợ nào trống'
+        ))
+        .map(b => b.time);
+
+      if (lockedTimes.includes(currentSelectedSlot)) {
+        document.getElementById('selectedTimeSlot').value = '';
+      }
+
+      const activeSlot = document.getElementById('selectedTimeSlot').value;
+
+      grid.innerHTML = TIME_SLOTS.map(slot => {
+        const isLocked = lockedTimes.includes(slot);
+        const isSelected = activeSlot === slot && !isLocked;
+
+        if (isLocked) {
+          return `
+            <button type="button" disabled title="Khung giờ này đã có khách đặt"
+              class="py-2.5 px-2 rounded-xl bg-red-950/60 border border-red-500/30 text-red-300/70 text-xs font-semibold cursor-not-allowed line-through">
+              ${slot}
+            </button>
+          `;
+        }
+        return `
+          <button type="button" onclick="selectTimeSlot('${slot}')"
+            class="py-2.5 px-2 rounded-xl text-xs font-bold transition ${
+              isSelected
+                ? 'bg-gold text-charcoal shadow-lg ring-2 ring-goldlight'
+                : 'bg-charcoal border border-gold/30 text-cream hover:border-gold hover:text-gold'
+            }">
+            ${slot}
+          </button>
+        `;
+      }).join('');
+
+      updateSummary();
+    }
+
+    function selectTimeSlot(slot) {
+      document.getElementById('selectedTimeSlot').value = slot;
+      renderTimeSlots();
+    }
+
+    // ===================== 5. QUICK SELECT ACTIONS =====================
+    function quickSelectService(serviceName) {
+      const select = document.getElementById('serviceSelect');
+      select.value = serviceName;
+      updateSummary();
+      document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function quickSelectHairstyle(hairName) {
+      const select = document.getElementById('hairstyleSelect');
+      select.value = hairName;
+      updateSummary();
+      document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function quickSelectColor(colorName) {
+      const select = document.getElementById('colorSelect');
+      select.value = colorName;
+      updateSummary();
+      document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function toggleProductFromCard(prodId) {
+      const cb = document.querySelector(`.product-checkbox[value="${prodId}"]`);
+      if (cb) {
+        cb.checked = true;
+        updateSummary();
+      }
+      document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // ===================== 6. LIVE SUMMARY & TOTAL =====================
+    function updateSummary() {
+      const serviceSelect = document.getElementById('serviceSelect');
+      const selectedOption = serviceSelect.options[serviceSelect.selectedIndex];
+      const serviceName = selectedOption ? selectedOption.value : '--';
+      const servicePrice = selectedOption ? Number(selectedOption.dataset.price || 0) : 0;
+
+      const hairstyle = document.getElementById('hairstyleSelect').value;
+      const color = document.getElementById('colorSelect').value;
+      const barber = document.getElementById('barberSelect').value;
+      const date = document.getElementById('bookingDate').value;
+      const time = document.getElementById('selectedTimeSlot').value;
+
+      const checkedProds = Array.from(document.querySelectorAll('.product-checkbox:checked')).map(cb => ({
+        name: cb.dataset.name,
+        price: Number(cb.dataset.price)
+      }));
+
+      const productsTotal = checkedProds.reduce((sum, p) => sum + p.price, 0);
+      const grandTotal = servicePrice + productsTotal;
+
+      document.getElementById('sumService').textContent = serviceName;
+      document.getElementById('sumHairstyle').textContent = hairstyle;
+      document.getElementById('sumColor').textContent = color;
+      document.getElementById('sumBarber').textContent = barber;
+      document.getElementById('sumDateTime').textContent = time ? `${time} | ${formatDateVN(date)}` : `${formatDateVN(date)} (Chưa chọn giờ)`;
+
+      const sumProdEl = document.getElementById('sumProducts');
+      if (checkedProds.length === 0) {
+        sumProdEl.innerHTML = '<span class="text-muted">Không có sản phẩm kèm theo</span>';
+      } else {
+        sumProdEl.innerHTML = checkedProds.map(p =>
+          `<div class="flex justify-between"><span>• ${p.name}</span><span class="text-gold">${formatVND(p.price)}</span></div>`
+        ).join('');
+      }
+
+      document.getElementById('sumTotal').textContent = formatVND(grandTotal);
+    }
+
+    function formatDateVN(isoDate) {
+      if (!isoDate) return '';
+      const parts = isoDate.split('-');
+      return `${parts[2]}/${parts[1]}/${parts[0]}`;
+    }
+
+    // ===================== 7. VALIDATION & SUBMIT =====================
+    function showAlert(message, isError = true) {
+      const box = document.getElementById('formAlert');
+      box.classList.remove('hidden', 'bg-red-950/80', 'border-red-500/50', 'text-red-200', 'bg-emerald-950/80', 'border-emerald-500/50', 'text-emerald-200');
+      if (isError) {
+        box.classList.add('bg-red-950/80', 'border', 'border-red-500/50', 'text-red-200');
+      } else {
+        box.classList.add('bg-emerald-950/80', 'border', 'border-emerald-500/50', 'text-emerald-200');
+      }
+      box.textContent = message;
+    }
+
+    document.getElementById('bookingForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const serviceSelect = document.getElementById('serviceSelect');
+      const selectedOption = serviceSelect.options[serviceSelect.selectedIndex];
+      const serviceName = selectedOption.value;
+      const servicePrice = Number(selectedOption.dataset.price || 0);
+
+      const hairstyle = document.getElementById('hairstyleSelect').value;
+      const color = document.getElementById('colorSelect').value;
+      const barber = document.getElementById('barberSelect').value;
+      const date = document.getElementById('bookingDate').value;
+      const time = document.getElementById('selectedTimeSlot').value;
+      const name = document.getElementById('customerName').value.trim();
+      const phone = document.getElementById('customerPhone').value.trim().replace(/\s+/g, '');
+      const note = document.getElementById('customerNote').value.trim();
+
+      if (!date) {
+        return showAlert('Vui lòng chọn ngày hẹn cắt tóc.');
+      }
+      if (date < getTodayISO()) {
+        return showAlert('Không thể đặt lịch cho ngày đã qua. Vui lòng chọn từ hôm nay trở đi.');
+      }
+      if (!time) {
+        return showAlert('Vui lòng chọn một khung giờ còn trống.');
+      }
+      if (!name) {
+        return showAlert('Vui lòng nhập họ và tên của bạn.');
+      }
+      const vnPhoneRegex = /^(0[3|5|7|8|9])+([0-9]{8})$/;
+      if (!vnPhoneRegex.test(phone)) {
+        return showAlert('Số điện thoại không hợp lệ (phải gồm 10 chữ số, bắt đầu bằng 03, 05, 07, 08 hoặc 09).');
+      }
+
+      const bookings = getBookings();
+      const isConflict = bookings.some(b => b.date === date && b.time === time && (
+        barber === 'Bất kỳ thợ nào trống' ||
+        b.barber === barber ||
+        b.barber === 'Bất kỳ thợ nào trống'
+      ));
+      if (isConflict) {
+        renderTimeSlots();
+        return showAlert('Rất tiếc! Khung giờ này vừa có khách đặt trước. Vui lòng chọn giờ khác.');
+      }
+
+      const products = Array.from(document.querySelectorAll('.product-checkbox:checked')).map(cb => ({
+        name: cb.dataset.name,
+        price: Number(cb.dataset.price)
+      }));
+      const totalPrice = servicePrice + products.reduce((sum, p) => sum + p.price, 0);
+
+      const newBooking = {
+        id: 'BK-' + Date.now().toString().slice(-6),
+        serviceName,
+        servicePrice,
+        hairstyle,
+        color,
+        products,
+        barber,
+        date,
+        time,
+        customerName: name,
+        customerPhone: phone,
+        note,
+        totalPrice,
+        createdAt: new Date().toLocaleString('vi-VN')
+      };
+
+      bookings.unshift(newBooking);
+      saveBookings(bookings);
+
+      document.getElementById('selectedTimeSlot').value = '';
+      document.getElementById('customerName').value = '';
+      document.getElementById('customerPhone').value = '';
+      document.getElementById('customerNote').value = '';
+      document.querySelectorAll('.product-checkbox').forEach(cb => cb.checked = false);
+
+      renderTimeSlots();
+      renderBookingsList();
+      showAlert(`Đặt lịch thành công! Mã lịch hẹn ${newBooking.id} lúc ${time} ngày ${formatDateVN(date)} đã được lưu.`, false);
+    });
+
+    // ===================== 8. RENDER & CANCEL BOOKINGS =====================
+    function renderBookingsList() {
+      const container = document.getElementById('bookingsList');
+      const bookings = getBookings();
+      updateBadge();
+
+      if (bookings.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full glass-card rounded-2xl p-10 text-center space-y-3">
+            <p class="text-lg font-bold text-cream">Chưa có lịch hẹn nào được lưu</p>
+            <p class="text-sm text-muted">Hãy chọn dịch vụ và khung giờ phía trên để đặt lịch hẹn đầu tiên của bạn.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = bookings.map(b => `
+        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3">
+              <span class="px-2.5 py-1 rounded-lg bg-gold/20 text-gold font-bold text-xs">${b.id}</span>
+              <span class="text-xs font-bold text-emerald-400">● Đã xác nhận</span>
+            </div>
+            <div>
+              <p class="text-xs text-muted">Khách hàng</p>
+              <p class="font-bold text-base text-cream">${b.customerName} • <span class="text-goldlight">${b.customerPhone}</span></p>
+            </div>
+            <div class="p-3 rounded-xl bg-charcoal border border-gold/20 flex items-center justify-between">
+              <span class="text-xs text-muted">Thời gian hẹn</span>
+              <span class="text-sm font-extrabold text-gold">${b.time} — ${formatDateVN(b.date)}</span>
+            </div>
+            <div class="text-xs space-y-1.5 text-cream/90">
+              <p><span class="text-muted">Dịch vụ:</span> <strong>${b.serviceName}</strong></p>
+              <p><span class="text-muted">Barber:</span> ${b.barber}</p>
+              <p><span class="text-muted">Kiểu tóc:</span> ${b.hairstyle}</p>
+              <p><span class="text-muted">Màu nhuộm:</span> ${b.color}</p>
+              ${b.products && b.products.length > 0 ? `<p><span class="text-muted">Sản phẩm kèm:</span> ${b.products.map(p => p.name).join(', ')}</p>` : ''}
+              ${b.note ? `<p class="italic text-muted">Ghi chú: "${b.note}"</p>` : ''}
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-white/10 flex items-center justify-between">
+            <div>
+              <span class="text-[11px] text-muted block">Tổng thanh toán</span>
+              <span class="text-lg font-extrabold text-gold">${formatVND(b.totalPrice)}</span>
+            </div>
+            <button onclick="cancelBooking('${b.id}')"
+              class="px-4 py-2 rounded-xl bg-red-950/70 hover:bg-red-600 text-red-200 hover:text-white border border-red-500/40 text-xs font-bold transition">
+              Hủy Lịch
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function cancelBooking(id) {
+      if (!confirm('Bạn có chắc chắn muốn hủy lịch hẹn này? Khung giờ sẽ được mở lại ngay sau khi hủy.')) return;
+      const updated = getBookings().filter(b => b.id !== id);
+      saveBookings(updated);
+      renderTimeSlots();
+      renderBookingsList();
+    }
+
+    // ===================== 9. EVENT LISTENERS =====================
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+
+    ['serviceSelect', 'hairstyleSelect', 'colorSelect', 'barberSelect', 'bookingDate'].forEach(id => {
+      document.getElementById(id).addEventListener('change', () => {
+        if (id === 'bookingDate' || id === 'barberSelect') {
+          renderTimeSlots();
+        } else {
+          updateSummary();
+        }
+      });
+    });
+
+    document.addEventListener('change', (e) => {
+      if (e.target.classList.contains('product-checkbox')) {
+        updateSummary();
+      }
+    });
+
+    // Init App
+    renderServices('all');
+    renderHairstyles();
+    renderColors();
+    renderProducts();
+    populateFormSelects();
+    renderTimeSlots();
+    renderBookingsList();
+  </script>
+</body>
+</html>
